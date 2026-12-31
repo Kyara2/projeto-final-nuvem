@@ -1,0 +1,62 @@
+name: CI-Projeto-7876
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Identificacao, data e hora
+        run: |
+          echo "aluno-7876"
+          TZ=America/Sao_Paulo date "+%d/%m/%Y %H:%M:%S (Brasilia)"
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+      - name: Rodar testes
+        run: pytest -v
+
+  conteiner:
+    needs: testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir a solucao com Compose
+        run: docker compose up -d --build
+      - name: Conferir resumo e usuario do conteiner
+        run: |
+          for i in $(seq 60); do
+            curl -s http://localhost:8080/resumo | grep -q '"mensagens_recebidas":38' && break
+            sleep 1
+          done
+          curl -sf http://localhost:8080/resumo | tee resumo.txt
+          grep -q '"eventos_validos":36' resumo.txt
+          test "$(docker exec api-7876 whoami)" = appuser
+      - name: Logs do pipeline
+        if: always()
+        run: docker compose logs simulador consumidor
+
+  publicar-imagem:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: conteiner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar ao registry com tag versionada
+        run: |
+          IMAGEM="ghcr.io/${GITHUB_REPOSITORY,,}:7876-${GITHUB_REF_NAME}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" -t "$IMAGEM" .
+          docker push "$IMAGEM"

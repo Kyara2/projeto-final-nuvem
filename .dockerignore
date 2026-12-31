@@ -1,0 +1,11 @@
+# So entra na imagem o que esta liberado abaixo
+*
+!requirements.txt
+!modelo.joblib
+!leituras_sala_a1.csv
+!app.py
+!modelo.py
+!contrato.py
+!simulador_iot.py
+!consumidor.py
+!publicado

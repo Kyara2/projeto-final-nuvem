@@ -1,0 +1,27 @@
+{
+  "aluno_id": "aluno-7876",
+  "devices": [
+    "sensor-7876"
+  ],
+  "processado_em": "2026-12-31T17:46:10+00:00",
+  "mensagens_recebidas": 38,
+  "eventos_validos": 36,
+  "duplicados_ignorados": 1,
+  "invalidos_na_dlq": 1,
+  "periodo": {
+    "inicio": "2026-03-31 06:00",
+    "fim": "2026-03-31 08:55"
+  },
+  "temperatura_c": {
+    "media": 23.15,
+    "minima": 21.8,
+    "maxima": 25.3
+  },
+  "ia": {
+    "versao_modelo": "temp1h-gb-1.0",
+    "previsoes": 30,
+    "avisos_ligar_ar": 19,
+    "previsoes_conferidas": 18,
+    "erro_medio_c": 0.307
+  }
+}

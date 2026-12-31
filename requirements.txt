@@ -1,0 +1,5 @@
+flask>=3.0,<4.0
+gunicorn>=23,<26
+redis>=5,<8
+# Mesma versao em que o modelo.joblib foi salvo
+scikit-learn==1.6.1

@@ -1,0 +1,14 @@
+# Ambiente e cache do Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credenciais: nunca versionar
+.env
+*.pem
+*.key
+
+# Gerados na execucao
+dados/
+evidencias-*.txt

@@ -1,0 +1,41 @@
+# Uma imagem, tres papeis: api, consumidor e simulador
+name: projeto-7876
+
+x-app: &app
+  build: .
+  image: ghcr.io/kyara2/projeto-final-nuvem:7876-v1.0.0
+
+services:
+  fila:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 15
+
+  consumidor:
+    <<: *app
+    container_name: consumidor-7876
+    command: ["python3", "consumidor.py"]
+    environment: {REDIS_URL: "redis://fila:6379", DADOS: /dados}
+    volumes: ["dados:/dados"]
+    depends_on: {fila: {condition: service_healthy}}
+    restart: unless-stopped
+
+  simulador:
+    <<: *app
+    container_name: simulador-7876
+    command: ["python3", "simulador_iot.py"]
+    environment: {REDIS_URL: "redis://fila:6379"}
+    depends_on: {fila: {condition: service_healthy}}
+
+  api:
+    <<: *app
+    container_name: api-7876
+    environment: {RESUMO: /dados/resumo.json}
+    volumes: ["dados:/dados:ro"]
+    ports: ["8080:8080"]
+    depends_on: {consumidor: {condition: service_started}}
+
+volumes:
+  dados:

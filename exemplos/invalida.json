@@ -1,0 +1,9 @@
+{"leituras": [
+  {"timestamp": "2026-03-31 07:25", "temperatura_c": 22.74, "luminosidade_lux": 124.9, "movimento": 0},
+  {"timestamp": "2026-03-31 07:30", "temperatura_c": 22.75, "luminosidade_lux": 124.7, "movimento": 0},
+  {"timestamp": "2026-03-31 07:35", "temperatura_c": 22.68, "luminosidade_lux": 146.7, "movimento": 0},
+  {"timestamp": "2026-03-31 07:40", "temperatura_c": 22.66, "movimento": 0},
+  {"timestamp": "2026-03-31 07:45", "temperatura_c": 22.78, "luminosidade_lux": 159.9, "movimento": 0},
+  {"timestamp": "2026-03-31 07:50", "temperatura_c": 22.86, "luminosidade_lux": 213.0, "movimento": "sim"},
+  {"timestamp": "2026-03-31 07:55", "temperatura_c": 900, "luminosidade_lux": 248.0, "movimento": 0}
+]}
