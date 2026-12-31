@@ -41,7 +41,7 @@ def temperatura():
     corpo = request.get_json(silent=True)
     erros = erros_da_janela(corpo)
     if erros:
-        return jsonify({"erros": erros, "versao_modelo": VERSAO}), 200
+        return jsonify({"erros": erros, "versao_modelo": VERSAO}), 400
     return jsonify(prever(corpo["leituras"])), 200
 
 
